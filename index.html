@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Retrasell: follow one repair ticket</title>
+<meta name="claude:search" content="A scroll-driven illustrated journey through a repair shop point of sale. A cracked phone travels from drop-off to repair, collection, accessory sale and payment while a receipt prints line by line. Visitors scroll or press Play.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Courier+Prime&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);--bg:#dcebe7;--ink:#10302e;--teal:#17645c;--tag:#f4b32b;--paper:#fff;--red:#c4432b}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f2422;--ink:#e6f2ef}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f2422;--ink:#e6f2ef}
+*{box-sizing:inherit;margin:0}
+body{background:var(--bg);color:var(--ink);font:500 1.05rem/1.5 "Bricolage Grotesque",system-ui,sans-serif}
+#stage{position:sticky;top:env(safe-area-inset-top,0px);height:58vh;display:flex;flex-direction:column;background:var(--bg);z-index:2}
+#shop{width:100%;flex:1;min-height:0}
+#slip{margin:0 auto;width:min(19rem,90%);height:9.5rem;overflow:hidden;background:var(--paper);color:#10302e;font:.82rem/1.45 "Courier Prime",monospace;padding:0 .8rem;display:flex;flex-direction:column;justify-content:flex-end}
+#slip p{display:flex;justify-content:space-between;gap:1rem}
+section{min-height:80vh;padding:3rem 1.4rem;max-width:32rem}
+h1,h2{font-weight:800;line-height:1.05;margin-bottom:.6rem;text-wrap:balance}
+h1{font-size:clamp(2.2rem,6vw,3.8rem)}h2{font-size:clamp(1.8rem,4vw,2.8rem)}
+#play{position:absolute;right:1rem;top:.8rem;font:800 1rem "Bricolage Grotesque",system-ui;background:var(--tag);color:#10302e;border:0;padding:.6em 1.1em;border-radius:3px;cursor:pointer}
+#play:focus-visible{outline:3px solid var(--ink)}
+@media(min-width:800px){main{display:grid;grid-template-columns:3fr 2fr;direction:rtl}main>*{direction:ltr}#stage{align-self:start;height:100vh;padding-bottom:1rem}#copy{grid-column:2;grid-row:1}#stage{grid-column:1;grid-row:1}#slip{height:15rem}section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-inline:3rem}}
+#stage{top:3.5rem;height:calc(58vh - 1rem)}
+@media(min-width:800px){#stage{height:calc(100vh - 3.5rem)}}
+</style>
+<link rel="icon" href="/logo.svg">
+<link rel="stylesheet" href="/src/site.css">
+</head>
+<body>
+<!-- INTRO START -->
+<div id="intro">
+<svg viewBox="-40 -68 80 136" aria-hidden="true">
+<rect x="-32" y="-60" width="64" height="120" rx="10" fill="#10302e" stroke="#f4b32b" stroke-width="3"/>
+<rect x="-26" y="-50" width="52" height="98" rx="3" fill="#8fbdb4"/>
+<g fill="none" stroke="#fff" stroke-width="2"><path pathLength="1" d="M-22-46L2-8-12 6 18 44"/><path pathLength="1" d="M2-8L25-22"/><path pathLength="1" d="M-12 6L-25 14"/></g>
+</svg>
+<ul><li>Repair tickets</li><li>Sales and checkout</li><li>Udhar records</li><li>Printed receipts</li></ul>
+<button type="button">Skip</button>
+</div>
+<style>
+#intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;overflow:hidden;background:#10302e;animation:gone .5s 4.6s forwards}
+#intro>*{grid-area:1/1}
+#intro svg{height:46vh;animation:drop .8s cubic-bezier(.3,1.5,.5,1) both,zoom 1s 1.8s cubic-bezier(.7,0,.8,1) forwards}
+#intro path{stroke-dasharray:1;stroke-dashoffset:1;animation:crack .35s 1s ease-in forwards}
+#intro ul{position:relative;list-style:none;padding:0;margin:0;text-align:center;color:#10302e;font:800 clamp(1.8rem,7vw,3.6rem)/1.4 "Bricolage Grotesque",system-ui,sans-serif}
+#intro::after{content:"";grid-area:1/1;place-self:stretch;background:#8fbdb4;opacity:0;animation:show .4s 2.4s forwards}
+#intro ul{z-index:1}
+#intro li{opacity:0;animation:show .4s forwards}
+#intro li:nth-child(1){animation-delay:2.7s}#intro li:nth-child(2){animation-delay:3s}#intro li:nth-child(3){animation-delay:3.3s}#intro li:nth-child(4){animation-delay:3.6s}
+#intro button{position:absolute;z-index:2;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));background:#f4b32b;color:#10302e;border:0;border-radius:3px;padding:.6em 1.2em;font-weight:700;cursor:pointer}
+@keyframes drop{from{transform:translateY(-90vh) rotate(-25deg)}}
+@keyframes crack{to{stroke-dashoffset:0}}
+@keyframes zoom{to{transform:scale(9)}}
+@keyframes show{from{transform:translateY(14px)}to{opacity:1}}
+@keyframes gone{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#intro{display:none}}
+</style>
+<script>
+(() => {
+  const el = document.getElementById('intro');
+  let seen = false;
+  try { seen = sessionStorage.getItem('intro') === '1'; sessionStorage.setItem('intro', '1'); } catch {}
+  if (seen && !location.search.includes('intro')) return el.remove();
+  const end = () => el.remove();
+  el.querySelector('button').onclick = end;
+  addEventListener('keydown', e => { if (e.key === 'Escape') end(); });
+  el.addEventListener('animationend', e => { if (e.animationName === 'gone') end(); });
+})();
+</script>
+<!-- INTRO END -->
+<header class="nav"><a href="/"><img src="/logo.svg" alt="Retrasell"></a><nav><a href="/">Home</a><a href="/product.html">Product</a><a href="/pricing.html">Pricing</a><a href="/contact.html">Contact</a></nav></header>
+<main>
+<div id="stage">
+<button id="play" type="button">Play</button>
+<svg id="shop" viewBox="0 0 400 300" role="img" aria-label="A phone moving through five stations of a repair shop">
+<g id="world"></g>
+<g id="phone">
+<rect x="-32" y="-60" width="64" height="120" rx="10" fill="#10302e" stroke="#f4b32b" stroke-width="3"/>
+<rect id="glass" x="-26" y="-50" width="52" height="98" rx="3" fill="#8fbdb4"/>
+<path id="crack" d="M-20-45L2-8-12 6 18 44M2-8L24-20" fill="none" stroke="#fff" stroke-width="2.5"/>
+<path id="tick" d="M-14 0L-3 12 17-14" fill="none" stroke="#10302e" stroke-width="7"/>
+</g>
+</svg>
+<div id="slip" aria-label="Receipt"></div>
+</div>
+<div id="copy">
+<section><h1>One phone, one ticket, one till</h1><p>Scroll to follow a cracked phone through a day at the counter with Retrasell.</p></section>
+<section><h2>Take it in with a few taps</h2><p>Tap the faulty parts, give an estimate and record the advance. The ticket prints with a barcode.</p></section>
+<section><h2>Send it to the bench</h2><p>Your technician gets their own view, so the job stays with the ticket.</p></section>
+<section><h2>Price it at collection</h2><p>Add parts and labour. The advance comes off the total automatically.</p></section>
+<section><h2>Sell something on the way out</h2><p>Quick items put a case or charger on the sale in one tap.</p></section>
+<section><h2>Get paid their way</h2><p>Cash, Raast, JazzCash, EasyPaisa, bank transfer or udhar.</p></section>
+</div>
+</main>
+<footer><a class="btn" href="/contact.html">Ask for a demo</a></footer>
+<script>
+const $=id=>document.getElementById(id);
+const box=(x,y,w,h,c,r=4)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}"/>`;
+const label=(x,t)=>`<text x="${x}" y="50" text-anchor="middle" font-size="20" font-weight="800" fill="currentColor">${t}</text>`;
+let art=box(-200,235,2400,14,'#17645c',0);
+['Counter','Drop-off','Bench','Collection','Accessories','Payment'].forEach((t,i)=>{const x=200+i*340;
+art+=label(x,t)+box(x-110,249,12,51,'#17645c')+box(x+98,249,12,51,'#17645c');
+if(i==0)art+=box(x+60,190,60,45,'#f4b32b')+box(x+72,170,36,22,'#fff');
+if(i==1){for(let k=0;k<22;k++)art+=box(x+55+k*3.5,190,k%3?1.5:2.5,35,'currentColor',0)}
+if(i==2)art+=`<path d="M${x+70} 232V120l-45-30" fill="none" stroke="#17645c" stroke-width="9"/><path d="M${x+5} 78l38 8-16 28z" fill="#f4b32b"/>`;
+if(i==3)art+=box(x+55,180,65,55,'#17645c')+box(x+63,188,49,25,'#dcebe7');
+if(i==4)[0,1,2].forEach(k=>art+=box(x+52+k*26,95,20,36,['#f4b32b','#c4432b','#17645c'][k])+box(x-120+k*26,95,20,36,'#17645c')),art+=box(x-125,131,85,5,'#f4b32b')+box(x+47,131,85,5,'#f4b32b');
+if(i==5)art+=box(x+50,195,80,40,'#17645c')+box(x+60,180,30,18,'#f4b32b')+box(x+72,165,30,18,'#fff')});
+$('world').innerHTML=art;
+// Sample figures, for illustration only
+const lines=[['RETRASELL',''],['Sample ticket','#1042'],['Screen, cracked',''],['Estimate','Rs. 6,500'],['Advance paid','Rs. 2,000'],['Status','On bench'],['Status','Ready'],['Screen + labour','Rs. 6,500'],['Less advance','-Rs. 2,000'],['Phone case','Rs. 800'],['Total due','Rs. 5,300'],['Paid by Raast','Rs. 5,300'],['Thank you','']];
+const at=[0,.08,.17,.19,.21,.36,.54,.6,.63,.78,.82,.94,.97];
+let shown=-1;
+function draw(){
+const stage=$('stage').offsetHeight, wide=innerWidth>=800;
+const end=document.documentElement.scrollHeight-innerHeight;
+const p=Math.min(1,Math.max(0,scrollY/end));
+$('world').setAttribute('transform',`translate(${-p*1700})`);
+const hop=(matchMedia("(prefers-reduced-motion: reduce)").matches?0:Math.abs(Math.sin(p*5*Math.PI))*-28);
+$('phone').setAttribute('transform',`translate(200 ${174+hop}) rotate(${Math.sin(p*10*Math.PI)*5})`);
+$('crack').style.opacity=p<.45?1:0;
+$('tick').style.opacity=p>.52?1:0;
+const n=at.filter(a=>p>=a).length;
+if(n!==shown){shown=n;$('slip').innerHTML=lines.slice(0,n).map(l=>`<p><span>${l[0]}</span><span>${l[1]}</span></p>`).join('')}
+}
+addEventListener('scroll',draw,{passive:true});addEventListener('resize',draw);draw();
+let ride=0;
+function stop(){cancelAnimationFrame(ride);ride=0;$('play').textContent='Play'}
+function step(last){ride=requestAnimationFrame(now=>{scrollBy(0,Math.max(1,(now-last)*.2));if(scrollY+innerHeight>=document.documentElement.scrollHeight-2)stop();else step(now)})}
+$('play').onclick=()=>{if(ride)return stop();if(scrollY+innerHeight>=document.documentElement.scrollHeight-2)scrollTo(0,0);$('play').textContent='Pause';step(performance.now())};
+['wheel','touchstart','keydown','mousedown'].forEach(e=>addEventListener(e,ev=>{if(ride&&ev.target!==$('play'))stop()},{passive:true}));
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)$('play').hidden=true;
+</script>
+</body>
+</html>

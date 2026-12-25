@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 40">
+  <!-- Placeholder: replace this file with your own logo, same file name -->
+  <rect width="40" height="40" rx="8" fill="#f4b32b"/>
+  <path d="M12 9h16v23l-4-3-4 3-4-3-4 3z" fill="#10302e"/>
+  <text x="48" y="28" font-family="system-ui,Arial,sans-serif" font-size="24" font-weight="800" fill="#fff">Retrasell</text>
+</svg>
