@@ -21,3 +21,5 @@
 .login p{display:flex;justify-content:space-between;gap:1rem}
 .login #who{color:#2548D8;font-weight:600;min-height:1.5em}
 #log:empty::after{content:"Nothing yet"}
+#closing input{display:block;width:100%;max-width:14rem;margin:.4rem 0;padding:.6em;font:inherit;border:2px solid #2548D8;border-radius:6px}
+[hidden]{display:none!important}

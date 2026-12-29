@@ -43,20 +43,26 @@
 </section>
 
 <section class="demo reveal" id="admin">
-<div><h2>Admin PIN on sensitive actions</h2><p>Returns, udhar settlement and staff changes wait for the admin. Pick one, then tap any four digits.</p>
-<div class="chips"><button type="button" class="chip act" aria-pressed="false">Process return</button><button type="button" class="chip act" aria-pressed="false">Settle udhar</button><button type="button" class="chip act" aria-pressed="false">Change staff</button></div>
+<div><h2>Owner PIN on sensitive actions</h2><p>Returns and udhar settlement wait for the override PIN, as do discounts, repair refunds and inventory changes. Pick one, then tap any four digits.</p>
+<div class="chips"><button type="button" class="chip act" aria-pressed="false">Process return</button><button type="button" class="chip act" aria-pressed="false">Settle udhar</button><button type="button" class="chip act" aria-pressed="false">Apply discount</button></div>
 <p id="dots" aria-live="polite">Choose an action</p></div>
 <div id="pad"><button type="button" class="chip">1</button><button type="button" class="chip">2</button><button type="button" class="chip">3</button><button type="button" class="chip">4</button><button type="button" class="chip">5</button><button type="button" class="chip">6</button><button type="button" class="chip">7</button><button type="button" class="chip">8</button><button type="button" class="chip">9</button><button type="button" class="chip">0</button></div>
 </section>
 
 <section class="demo reveal" id="register">
-<div><h2>Register log</h2><p>See the shift as it happens. Try the demos on this page and watch them land here.</p><p class="total"><span>Sales this shift</span><span id="shift">Rs. 0</span></p></div>
-<div class="slip" aria-live="polite"><b>This shift</b><ul id="log"></ul></div>
+<div><h2>Sale register and Shift Stats</h2><p>Open the register with your starting cash, work the shift, then count the drawer to close. The sale and return demos on this page feed it.</p>
+<div class="chips" id="opening"><button type="button" class="chip" id="open5">Open with Rs. 5,000</button><button type="button" class="chip" id="open0">Open with no cash</button></div>
+<div id="closing" hidden><label>Cash counted in the drawer<input id="counted" type="number" min="0" inputmode="numeric"></label><button type="button" class="btn" id="close">Close register</button><p id="verdict" aria-live="polite"></p><button type="button" class="chip" id="approve" hidden>Give reason and owner PIN</button></div></div>
+<div class="slip" aria-live="polite"><b id="status">Register closed</b><ul id="stats"></ul></div>
 </section>
 
 <div class="grid">
+<article class="card reveal"><h2>Customer repair tracking</h2><p>Customers check their repair online with the ticket number and phone number.</p></article>
+<article class="card reveal"><h2>Shift reports</h2><p>The Business Owner can review each operator’s shifts and reprint the close report.</p></article>
 <article class="card reveal"><h2>Barcoded tickets</h2><p>Every repair ticket prints with a barcode.</p></article>
 <article class="card reveal"><h2>Receipts</h2><p>Print on an 80mm thermal printer or save as PDF.</p></article>
+<article class="card reveal"><h2>Inventory</h2><p>Track stock and quick items. Available as an add-on.</p></article>
+<article class="card reveal"><h2>Staff and attendance</h2><p>Clock-in, leave requests and salary slips.</p></article>
 </div>
 <p style="text-align:center"><a class="btn" href="/contact.html">Ask for a demo</a></p>
 </main>

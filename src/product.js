@@ -20,31 +20,61 @@ all('.pay').forEach(b => b.onclick = () => {
   $('#stamp').textContent = '';
 });
 
-let shift = 0;
-function log(text) {
-  const time = new Date().toLocaleTimeString('en-PK', { hour: '2-digit', minute: '2-digit' });
-  $('#log').insertAdjacentHTML('afterbegin', `<li><span>${text}</span><span>${time}</span></li>`);
+// Mirrors the app: online payments and unpaid udhar never count as register cash.
+let reg = null;
+function show() {
+  $('#status').textContent = reg ? 'Register open' : 'Register closed';
+  $('#opening').hidden = !!reg;
+  $('#closing').hidden = !reg;
+  if (!reg) return;
+  const line = (n, v) => `<li><span>${n}</span><span>${v}</span></li>`;
+  $('#stats').innerHTML = line('Opening cash', money(reg.opening)) + line('Cash sales', money(reg.cash)) +
+    line('Returns paid in cash', '-' + money(reg.refunds)) + line('Expected in register', money(expected())) +
+    line('Online (not in register)', money(reg.online)) + line('Udhar given', money(reg.udhar)) + line('Returns', reg.returns);
 }
+const expected = () => reg.opening + reg.cash - reg.refunds;
+function open(opening) {
+  reg = { opening, cash: 0, online: 0, udhar: 0, refunds: 0, returns: 0 };
+  $('#counted').value = '';
+  $('#verdict').textContent = '';
+  $('#approve').hidden = true;
+  show();
+}
+function closeRegister(note) {
+  reg = null;
+  show();
+  $('#status').textContent = 'Register closed. ' + note;
+}
+$('#open5').onclick = () => open(5000);
+$('#open0').onclick = () => open(0);
+$('#close').onclick = () => {
+  if ($('#counted').value === '') { $('#verdict').textContent = 'Enter the counted cash first.'; return; }
+  const diff = +$('#counted').value - expected();
+  if (diff >= 0) return closeRegister(diff ? 'Over ' + money(diff) : 'Cash matches');
+  $('#verdict').textContent = `Short ${money(-diff)}. A cashier must give a reason and get the owner’s PIN.`;
+  $('#approve').hidden = false;
+};
+$('#approve').onclick = () => closeRegister('Shortage approved by owner');
 
 let step = 0;
 $('#next').onclick = () => {
   step = (step + 1) % 3;
   all('#steps li').forEach((li, i) => li.classList.toggle('on', i <= step));
   $('#next').textContent = step === 2 ? 'Start again' : 'Move job forward';
-  log('Repair: ' + all('#steps li')[step].textContent);
 };
 $('#finish').onclick = () => {
   const items = picked('item'), method = $('.pay[aria-pressed="true"]').textContent;
   if (!items.length) return;
-  const note = method === 'Udhar' ? 'Added to udhar' : 'Paid by ' + method;
-  $('#stamp').textContent = note;
-  shift += sum(items);
-  $('#shift').textContent = money(shift);
-  log(`Sale ${money(sum(items))}, ${note}`);
+  if (!reg) { $('#stamp').textContent = 'Open the register first'; return; }
+  const total = sum(items);
+  if (method === 'Cash') reg.cash += total;
+  else if (method === 'Udhar') reg.udhar += total;
+  else reg.online += total;
+  $('#stamp').textContent = method === 'Udhar' ? 'Added to udhar' : 'Paid by ' + method;
+  show();
 };
 $('#signin').onclick = () => {
   $('#who').textContent = 'Signed in ✓';
-  log('Demo cashier signed in');
 };
 
 let pin = 0, action = '';
@@ -52,14 +82,17 @@ all('.act').forEach(b => b.onclick = () => {
   all('.act').forEach(x => x.setAttribute('aria-pressed', x === b));
   action = b.textContent;
   pin = 0;
-  $('#dots').textContent = 'Enter admin PIN';
+  $('#dots').textContent = 'Enter override PIN';
 });
 all('#pad button').forEach(b => b.onclick = () => {
   if (!action) return;
   $('#dots').textContent = '●'.repeat(++pin);
   if (pin < 4) return;
   $('#dots').textContent = 'Approved ✓';
-  log(action + ', admin approved');
+  if (action === 'Process return') {
+    if (reg) { reg.refunds += 500; reg.returns += 1; show(); $('#dots').textContent = 'Approved ✓ Rs. 500 refunded in cash'; }
+    else $('#dots').textContent = 'Open the register first';
+  }
   action = '';
   all('.act').forEach(x => x.setAttribute('aria-pressed', 'false'));
 });
