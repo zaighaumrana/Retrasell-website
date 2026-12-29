@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>RetraSell: follow one repair ticket</title>
-<meta name="claude:search" content="A scroll-driven illustrated journey through a repair shop point of sale. A cracked phone travels from drop-off to repair, collection, accessory sale and payment while a receipt prints line by line. Visitors scroll or press Play.">
+<meta name="claude:search" content="A scroll-driven illustrated journey through a repair shop point of sale. A cracked phone travels from drop-off to repair, collection, accessory sale and payment while a receipt prints line by line. Visitors scroll to move it along.">
 <style>
 :root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);--bg:#F5F7FC;--ink:#0B1228;--teal:#2548D8;--tag:#06B9EE;--paper:#fff;--red:#7542F8}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0B1228;--ink:#F4F7FF}}
@@ -18,8 +18,6 @@ body{background:var(--bg);color:var(--ink);font:500 1.05rem/1.5 Inter,Arial,sans
 section{min-height:80vh;padding:3rem 1.4rem;max-width:32rem}
 h1,h2{font-weight:600;line-height:1.05;margin-bottom:.6rem;text-wrap:balance}
 h1{font-size:clamp(2.2rem,6vw,3.8rem)}h2{font-size:clamp(1.8rem,4vw,2.8rem)}
-#play{position:absolute;right:1rem;top:.8rem;font:600 1rem Inter,Arial;background:#2548D8;color:#fff;border:0;padding:.6em 1.1em;border-radius:3px;cursor:pointer}
-#play:focus-visible{outline:3px solid var(--ink)}
 @media(min-width:800px){main{display:grid;grid-template-columns:3fr 2fr;direction:rtl}main>*{direction:ltr}#stage{align-self:start;height:100vh;padding-bottom:1rem}#copy{grid-column:2;grid-row:1}#stage{grid-column:1;grid-row:1}#slip{font-variant-numeric:tabular-nums;height:15rem}section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-inline:3rem}}
 #stage{top:4.5rem;height:calc(58vh - 1rem)}
 @media(min-width:800px){#stage{height:calc(100vh - 4.5rem)}}
@@ -77,7 +75,6 @@ h1{font-size:clamp(2.2rem,6vw,3.8rem)}h2{font-size:clamp(1.8rem,4vw,2.8rem)}
 <header class="nav"><a href="/"><img src="/logos/retrasell-horizontal-reversed.svg" alt="RetraSell" width="160" height="56"></a><nav><a href="/">Home</a><a href="/product.html">Product</a><a href="/pricing.html">Pricing</a><a href="/contact.html">Contact</a></nav></header>
 <main>
 <div id="stage">
-<button id="play" type="button">Play</button>
 <svg id="shop" viewBox="0 0 400 300" role="img" aria-label="A phone moving through five stations of a repair shop">
 <g id="world"></g>
 <g id="phone">
@@ -136,12 +133,6 @@ const n=at.filter(a=>p>=a).length;
 if(n!==shown){shown=n;$('slip').innerHTML=lines.slice(0,n).map(l=>`<p><span>${l[0]}</span><span>${l[1]}</span></p>`).join('')}
 }
 addEventListener('scroll',draw,{passive:true});addEventListener('resize',draw);draw();
-let ride=0;
-function stop(){cancelAnimationFrame(ride);ride=0;$('play').textContent='Play'}
-function step(last){ride=requestAnimationFrame(now=>{scrollBy(0,Math.max(1,(now-last)*.2));if(scrollY+innerHeight>=document.documentElement.scrollHeight-2)stop();else step(now)})}
-$('play').onclick=()=>{if(ride)return stop();if(scrollY+innerHeight>=document.documentElement.scrollHeight-2)scrollTo(0,0);$('play').textContent='Pause';step(performance.now())};
-['wheel','touchstart','keydown','mousedown'].forEach(e=>addEventListener(e,ev=>{if(ride&&ev.target!==$('play'))stop()},{passive:true}));
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)$('play').hidden=true;
 </script>
 </body>
 </html>

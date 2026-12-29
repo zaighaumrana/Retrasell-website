@@ -12,11 +12,42 @@
 <meta name="theme-color" content="#0B1228">
 <link rel="stylesheet" href="/src/site.css">
 <script type="module" src="/src/site.js"></script>
+<link rel="stylesheet" href="/src/product.css">
+<script type="module" src="/src/product.js"></script>
 </head>
 <body>
 <header class="nav"><a href="/"><img src="/logos/retrasell-horizontal-reversed.svg" alt="RetraSell" width="160" height="56"></a><nav><a href="/">Home</a><a href="/product.html">Product</a><a href="/pricing.html">Pricing</a><a href="/contact.html">Contact</a></nav></header>
 <main class="page">
-<div class="hero"><h1>Repairs and sales on one till</h1><p>RetraSell runs in the browser and is built for repair shops.</p></div><div class="grid"><article class="card reveal"><h2>Repair tickets</h2><p>Tap the faulty parts, quote, take an advance and print a barcoded ticket.</p></article><article class="card reveal"><h2>Checkout</h2><p>Price parts and labour at collection. The advance is deducted for you.</p></article><article class="card reveal"><h2>Quick items</h2><p>Add common accessories to a sale in one tap.</p></article><article class="card reveal"><h2>Udhar</h2><p>Record credit sales against a customer’s name and phone number.</p></article><article class="card reveal"><h2>Returns</h2><p>Cash refunds, protected by an admin PIN.</p></article><article class="card reveal"><h2>Staff PINs</h2><p>Employees sign in with their own PIN.</p></article><article class="card reveal"><h2>Payments</h2><p>Record Cash, Raast, JazzCash, EasyPaisa, bank transfer or udhar.</p></article><article class="card reveal"><h2>Receipts</h2><p>Print on an 80mm thermal printer or save as PDF.</p></article></div>
+<div class="hero"><h1>Try the counter yourself</h1><p>Tap through a repair, a sale and a staff sign-in. These are simplified demos with sample prices, not the app itself.</p></div>
+
+<section class="demo reveal" id="repair">
+<div><h2>Take in a repair</h2><p>Tap what is broken, take an advance and move the job along.</p>
+<div class="chips"><button type="button" class="chip" data-group="fault" data-name="Screen" data-price="6500" aria-pressed="false">Screen</button><button type="button" class="chip" data-group="fault" data-name="Battery" data-price="2500" aria-pressed="false">Battery</button><button type="button" class="chip" data-group="fault" data-name="Charging port" data-price="1800" aria-pressed="false">Charging port</button></div>
+<div class="chips"><button type="button" class="chip" id="advance" aria-pressed="false">Take Rs. 1,000 advance</button></div>
+<ol id="steps"><li class="on">Received</li><li>On bench</li><li>Ready</li></ol>
+<button type="button" class="btn" id="next">Move job forward</button></div>
+<div class="slip" aria-live="polite"><b>Repair ticket</b><ul id="ticket"></ul><p class="total"><span>Balance</span><span id="balance"></span></p><div class="bars" aria-hidden="true"></div></div>
+</section>
+
+<section class="demo reveal" id="sale">
+<div><h2>Make a sale</h2><p>Add quick items, choose how the customer pays and finish.</p>
+<div class="chips"><button type="button" class="chip" data-group="item" data-name="Charger" data-price="1200" aria-pressed="false">Charger</button><button type="button" class="chip" data-group="item" data-name="Headphones" data-price="800" aria-pressed="false">Headphones</button><button type="button" class="chip" data-group="item" data-name="Phone case" data-price="500" aria-pressed="false">Phone case</button></div>
+<div class="chips"><button type="button" class="chip pay" aria-pressed="true">Cash</button><button type="button" class="chip pay" aria-pressed="false">Raast</button><button type="button" class="chip pay" aria-pressed="false">JazzCash</button><button type="button" class="chip pay" aria-pressed="false">EasyPaisa</button><button type="button" class="chip pay" aria-pressed="false">Bank transfer</button><button type="button" class="chip pay" aria-pressed="false">Udhar</button></div>
+<button type="button" class="btn" id="finish">Complete sale</button></div>
+<div class="slip" aria-live="polite"><b>Current sale</b><ul id="cart"></ul><p class="total"><span>Total</span><span id="total"></span></p><p id="stamp"></p></div>
+</section>
+
+<section class="demo reveal" id="staff">
+<div><h2>Staff sign in with a PIN</h2><p>Each employee has their own. Tap any four digits.</p><p id="dots" aria-live="polite"></p></div>
+<div id="pad"><button type="button" class="chip">1</button><button type="button" class="chip">2</button><button type="button" class="chip">3</button><button type="button" class="chip">4</button><button type="button" class="chip">5</button><button type="button" class="chip">6</button><button type="button" class="chip">7</button><button type="button" class="chip">8</button><button type="button" class="chip">9</button><button type="button" class="chip">0</button></div>
+</section>
+
+<div class="grid">
+<article class="card reveal"><h2>Barcoded tickets</h2><p>Every repair ticket prints with a barcode.</p></article>
+<article class="card reveal"><h2>Receipts</h2><p>Print on an 80mm thermal printer or save as PDF.</p></article>
+<article class="card reveal"><h2>Returns</h2><p>Cash refunds, protected by an admin PIN.</p></article>
+</div>
+<p style="text-align:center"><a class="btn" href="/contact.html">Ask for a demo</a></p>
 </main>
 <footer>RetraSell, a point of sale for repair shops.</footer>
 </body>
