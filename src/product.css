@@ -23,3 +23,22 @@
 #log:empty::after{content:"Nothing yet"}
 #closing input{display:block;width:100%;max-width:14rem;margin:.4rem 0;padding:.6em;font:inherit;border:2px solid #2548D8;border-radius:6px}
 [hidden]{display:none!important}
+.urdu{font-weight:600;color:#7542F8;margin:0;font-size:1.25rem}
+.truck{height:28px;margin:1.5rem 0;background:conic-gradient(from 45deg,#2548D8 25%,#06B9EE 0 50%,#7542F8 0 75%,#0B1228 0) 0 0/28px 28px;border-block:4px double #0B1228;animation:roll 3s linear infinite}
+.tabs{display:flex;justify-content:center;gap:.4rem;margin-bottom:2rem}
+.tabs button{font:600 1rem Inter,Arial,sans-serif;padding:.7em 1.4em;border:2px solid #0B1228;border-radius:99px;background:#fff;color:#0B1228;cursor:pointer}
+.tabs [aria-pressed=true]{background:#0B1228;color:#fff}
+.story{display:grid;grid-template-columns:minmax(7rem,14rem) 1fr;gap:1.5rem;align-items:center;padding:2rem 0;border-bottom:2px dashed #A4B7FF;transition:opacity .6s,translate .6s}
+.story .urdu{font-size:clamp(1.5rem,5vw,3rem)}
+.story h2,.story p,.tile h2{margin:0 0 .3rem}
+.more{padding:1rem 0}
+.tile{background:#fff;padding:1.4rem;border:3px solid #0B1228;border-radius:120px 120px 10px 10px;text-align:center;box-shadow:inset 0 0 0 5px #fff,inset 0 0 0 8px #06B9EE;padding-top:2.5rem;transition:opacity .6s,translate .6s,rotate .2s}
+.tile:hover{rotate:-1deg}
+dialog{width:min(46rem,94vw);max-height:90vh;padding:0;border:4px double #2548D8;border-radius:12px;color:#0B1228}
+dialog[open]{animation:pop .3s ease-out}
+dialog::backdrop{background:#0B1228cc}
+dialog .demo{margin:0}
+.x{position:sticky;top:.5rem;float:right;margin-right:.5rem;z-index:1;border:0;background:#0B1228;color:#fff;border-radius:99px;width:2.4rem;height:2.4rem;cursor:pointer}
+@media(max-width:560px){.story{grid-template-columns:1fr;gap:.3rem}}
+@keyframes roll{to{background-position:84px 0}}
+@keyframes pop{from{opacity:0;scale:.9}}

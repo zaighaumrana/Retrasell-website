@@ -97,3 +97,20 @@ all('#pad button').forEach(b => b.onclick = () => {
   all('.act').forEach(x => x.setAttribute('aria-pressed', 'false'));
 });
 draw();
+
+// Tabs and pop-ups
+function view(name) {
+  all('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === name));
+  $('#v-overview').hidden = name !== 'overview';
+  $('#v-try').hidden = name !== 'try';
+}
+all('[data-view]').forEach(b => b.onclick = () => { view(b.dataset.view); history.replaceState(null, '', '#' + b.dataset.view); });
+if (location.hash === '#try') view('try');
+all('[data-open]').forEach(b => b.onclick = () => {
+  all('dialog[open]').forEach(d => d.close());
+  document.getElementById('d-' + b.dataset.open).showModal();
+});
+all('dialog').forEach(d => {
+  d.querySelector('.x').onclick = () => d.close();
+  d.onclick = e => { if (e.target === d) d.close(); };
+});

@@ -18,53 +18,44 @@
 <body>
 <header class="nav"><a href="/"><img src="/logos/retrasell-horizontal-reversed.svg" alt="RetraSell" width="160" height="56"></a><nav><a href="/">Home</a><a href="/product.html">Product</a><a href="/pricing.html">Pricing</a><a href="/contact.html">Contact</a></nav></header>
 <main class="page">
-<div class="hero"><h1>Try the counter yourself</h1><p>Tap through a repair, a sale, a sign-in and an admin approval. These are simplified demos with sample prices, not the app itself.</p></div>
-
-<section class="demo reveal" id="repair">
+<div class="hero"><p class="urdu">Dukaan ka hisaab, seedha.</p><h1>Your shop’s accounts, straightened out</h1><p>A point of sale for mobile repair shops.</p></div>
+<div class="truck" aria-hidden="true"></div>
+<div class="tabs" role="group" aria-label="Product views"><button type="button" data-view="overview" aria-pressed="true">Overview</button><button type="button" data-view="try" aria-pressed="false">Try it yourself</button></div>
+<div id="v-overview"><article class="story reveal"><p class="urdu">Mobile jama</p><div><h2>Repairs</h2><p>Note the faults, quote, take an advance and print a barcoded ticket. Customers can track it online with the ticket and phone number.</p></div></article><article class="story reveal"><p class="urdu">Bikri</p><div><h2>Sales</h2><p>Quick items go on the bill in one tap. Take Cash, Raast, JazzCash, EasyPaisa, bank transfer or udhar.</p></div></article><article class="story reveal"><p class="urdu">Galla</p><div><h2>Register and Shift Stats</h2><p>Open with your starting cash, work the shift, then count the drawer. You see at once if it matches, is over or is short.</p></div></article><article class="story reveal"><p class="urdu">Chaabi</p><div><h2>Owner PIN</h2><p>Returns, discounts, udhar settlement, repair refunds and inventory changes wait for the owner’s override PIN.</p></div></article><article class="story reveal"><p class="urdu">Haazri</p><div><h2>Staff</h2><p>Everyone signs in with a password. Attendance, leave requests and salary slips sit alongside.</p></div></article><p class="more">Also inside: inventory as an add-on, 80mm thermal or PDF receipts, and shift reports for the Business Owner.</p></div>
+<div id="v-try" hidden><p>Pick one and it opens here. These are simplified demos with sample prices.</p><div class="grid"><article class="tile reveal"><p class="urdu">Mobile jama</p><h2>Repairs</h2><p>Note the faults, quote, take an advance and print a barcoded ticket.</p><button type="button" class="btn" data-open="repair">Try it</button></article><article class="tile reveal"><p class="urdu">Bikri</p><h2>Sales</h2><p>Quick items go on the bill in one tap.</p><button type="button" class="btn" data-open="sale">Try it</button></article><article class="tile reveal"><p class="urdu">Galla</p><h2>Register and Shift Stats</h2><p>Open with your starting cash, work the shift, then count the drawer.</p><button type="button" class="btn" data-open="register">Try it</button></article><article class="tile reveal"><p class="urdu">Chaabi</p><h2>Owner PIN</h2><p>Returns, discounts, udhar settlement, repair refunds and inventory changes wait for the owner’s override PIN.</p><button type="button" class="btn" data-open="admin">Try it</button></article><article class="tile reveal"><p class="urdu">Haazri</p><h2>Staff</h2><p>Everyone signs in with a password.</p><button type="button" class="btn" data-open="staff">Try it</button></article></div></div>
+<div class="truck" aria-hidden="true"></div>
+<p style="text-align:center">Chai lagwayein? Let us show you around.<br><a class="btn" href="/contact.html">Ask for a demo</a></p>
+<dialog id="d-repair" aria-label="Repairs"><button type="button" class="x" aria-label="Close">✕</button><div class="demo" id="repair">
 <div><h2>Take in a repair</h2><p>Tap what is broken, take an advance and move the job along.</p>
 <div class="chips"><button type="button" class="chip" data-group="fault" data-name="Screen" data-price="6500" aria-pressed="false">Screen</button><button type="button" class="chip" data-group="fault" data-name="Battery" data-price="2500" aria-pressed="false">Battery</button><button type="button" class="chip" data-group="fault" data-name="Charging port" data-price="1800" aria-pressed="false">Charging port</button></div>
 <div class="chips"><button type="button" class="chip" id="advance" aria-pressed="false">Take Rs. 1,000 advance</button></div>
 <ol id="steps"><li class="on">Received</li><li>On bench</li><li>Ready</li></ol>
 <button type="button" class="btn" id="next">Move job forward</button></div>
 <div class="slip" aria-live="polite"><b>Repair ticket</b><ul id="ticket"></ul><p class="total"><span>Balance</span><span id="balance"></span></p><div class="bars" aria-hidden="true"></div></div>
-</section>
-
-<section class="demo reveal" id="sale">
+</div></dialog>
+<dialog id="d-sale" aria-label="Sales"><button type="button" class="x" aria-label="Close">✕</button><div class="demo" id="sale">
 <div><h2>Make a sale</h2><p>Add quick items, choose how the customer pays and finish.</p>
 <div class="chips"><button type="button" class="chip" data-group="item" data-name="Charger" data-price="1200" aria-pressed="false">Charger</button><button type="button" class="chip" data-group="item" data-name="Headphones" data-price="800" aria-pressed="false">Headphones</button><button type="button" class="chip" data-group="item" data-name="Phone case" data-price="500" aria-pressed="false">Phone case</button></div>
 <div class="chips"><button type="button" class="chip pay" aria-pressed="true">Cash</button><button type="button" class="chip pay" aria-pressed="false">Raast</button><button type="button" class="chip pay" aria-pressed="false">JazzCash</button><button type="button" class="chip pay" aria-pressed="false">EasyPaisa</button><button type="button" class="chip pay" aria-pressed="false">Bank transfer</button><button type="button" class="chip pay" aria-pressed="false">Udhar</button></div>
-<button type="button" class="btn" id="finish">Complete sale</button></div>
+<button type="button" class="btn" id="finish">Complete sale</button> <button type="button" class="chip" data-open="register">Open the register</button></div>
 <div class="slip" aria-live="polite"><b>Current sale</b><ul id="cart"></ul><p class="total"><span>Total</span><span id="total"></span></p><p id="stamp"></p></div>
-</section>
-
-<section class="demo reveal" id="staff">
-<div><h2>Staff sign in with a password</h2><p>Each team member signs in before using the till.</p></div>
-<div class="login"><p><span>Staff</span><span>Demo cashier</span></p><p><span>Password</span><span>••••••••</span></p><button type="button" class="btn" id="signin">Sign in</button><p id="who" aria-live="polite"></p></div>
-</section>
-
-<section class="demo reveal" id="admin">
-<div><h2>Owner PIN on sensitive actions</h2><p>Returns and udhar settlement wait for the override PIN, as do discounts, repair refunds and inventory changes. Pick one, then tap any four digits.</p>
-<div class="chips"><button type="button" class="chip act" aria-pressed="false">Process return</button><button type="button" class="chip act" aria-pressed="false">Settle udhar</button><button type="button" class="chip act" aria-pressed="false">Apply discount</button></div>
-<p id="dots" aria-live="polite">Choose an action</p></div>
-<div id="pad"><button type="button" class="chip">1</button><button type="button" class="chip">2</button><button type="button" class="chip">3</button><button type="button" class="chip">4</button><button type="button" class="chip">5</button><button type="button" class="chip">6</button><button type="button" class="chip">7</button><button type="button" class="chip">8</button><button type="button" class="chip">9</button><button type="button" class="chip">0</button></div>
-</section>
-
-<section class="demo reveal" id="register">
+</div></dialog>
+<dialog id="d-register" aria-label="Register and Shift Stats"><button type="button" class="x" aria-label="Close">✕</button><div class="demo" id="register">
 <div><h2>Sale register and Shift Stats</h2><p>Open the register with your starting cash, work the shift, then count the drawer to close. The sale and return demos on this page feed it.</p>
 <div class="chips" id="opening"><button type="button" class="chip" id="open5">Open with Rs. 5,000</button><button type="button" class="chip" id="open0">Open with no cash</button></div>
 <div id="closing" hidden><label>Cash counted in the drawer<input id="counted" type="number" min="0" inputmode="numeric"></label><button type="button" class="btn" id="close">Close register</button><p id="verdict" aria-live="polite"></p><button type="button" class="chip" id="approve" hidden>Give reason and owner PIN</button></div></div>
 <div class="slip" aria-live="polite"><b id="status">Register closed</b><ul id="stats"></ul></div>
-</section>
-
-<div class="grid">
-<article class="card reveal"><h2>Customer repair tracking</h2><p>Customers check their repair online with the ticket number and phone number.</p></article>
-<article class="card reveal"><h2>Shift reports</h2><p>The Business Owner can review each operator’s shifts and reprint the close report.</p></article>
-<article class="card reveal"><h2>Barcoded tickets</h2><p>Every repair ticket prints with a barcode.</p></article>
-<article class="card reveal"><h2>Receipts</h2><p>Print on an 80mm thermal printer or save as PDF.</p></article>
-<article class="card reveal"><h2>Inventory</h2><p>Track stock and quick items. Available as an add-on.</p></article>
-<article class="card reveal"><h2>Staff and attendance</h2><p>Clock-in, leave requests and salary slips.</p></article>
-</div>
-<p style="text-align:center"><a class="btn" href="/contact.html">Ask for a demo</a></p>
+</div></dialog>
+<dialog id="d-admin" aria-label="Owner PIN"><button type="button" class="x" aria-label="Close">✕</button><div class="demo" id="admin">
+<div><h2>Owner PIN on sensitive actions</h2><p>Returns and udhar settlement wait for the override PIN, as do discounts, repair refunds and inventory changes. Pick one, then tap any four digits.</p>
+<div class="chips"><button type="button" class="chip act" aria-pressed="false">Process return</button><button type="button" class="chip act" aria-pressed="false">Settle udhar</button><button type="button" class="chip act" aria-pressed="false">Apply discount</button></div>
+<p id="dots" aria-live="polite">Choose an action</p></div>
+<div id="pad"><button type="button" class="chip">1</button><button type="button" class="chip">2</button><button type="button" class="chip">3</button><button type="button" class="chip">4</button><button type="button" class="chip">5</button><button type="button" class="chip">6</button><button type="button" class="chip">7</button><button type="button" class="chip">8</button><button type="button" class="chip">9</button><button type="button" class="chip">0</button></div>
+</div></dialog>
+<dialog id="d-staff" aria-label="Staff"><button type="button" class="x" aria-label="Close">✕</button><div class="demo" id="staff">
+<div><h2>Staff sign in with a password</h2><p>Each team member signs in before using the till.</p></div>
+<div class="login"><p><span>Staff</span><span>Demo cashier</span></p><p><span>Password</span><span>••••••••</span></p><button type="button" class="btn" id="signin">Sign in</button><p id="who" aria-live="polite"></p></div>
+</div></dialog>
 </main>
 <footer>RetraSell, a point of sale for repair shops.</footer>
 </body>
