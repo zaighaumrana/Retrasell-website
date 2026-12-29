@@ -27,16 +27,16 @@
 <div><h2>Take in a repair</h2><p>Tap what is broken, take an advance and move the job along.</p>
 <div class="chips"><button type="button" class="chip" data-group="fault" data-name="Screen" data-price="6500" aria-pressed="false">Screen</button><button type="button" class="chip" data-group="fault" data-name="Battery" data-price="2500" aria-pressed="false">Battery</button><button type="button" class="chip" data-group="fault" data-name="Charging port" data-price="1800" aria-pressed="false">Charging port</button></div>
 <div class="chips"><button type="button" class="chip" id="advance" aria-pressed="false">Take Rs. 1,000 advance</button></div>
-<ol id="steps"><li class="on">Received</li><li>On bench</li><li>Ready</li></ol>
-<button type="button" class="btn" id="next">Move job forward</button></div>
-<div class="slip" aria-live="polite"><b>Repair ticket</b><ul id="ticket"></ul><p class="total"><span>Balance</span><span id="balance"></span></p><div class="bars" aria-hidden="true"></div></div>
+<ol id="steps"><li>Received</li><li>On bench</li><li>Ready</li><li>Delivered</li></ol>
+<p id="hint" aria-live="polite"></p><button type="button" class="btn" id="next"></button></div>
+<div class="printer"><div class="slot"></div><div class="slip" id="tslip" aria-live="polite"><b id="tname">Repair ticket</b><ul id="ticket"></ul><p class="total"><span id="blabel">Balance</span><span id="balance"></span></p><div class="bars" aria-hidden="true"></div></div></div>
 </div></dialog>
 <dialog id="d-sale" aria-label="Sales"><button type="button" class="x" aria-label="Close">✕</button><div class="demo" id="sale">
 <div><h2>Make a sale</h2><p>Add quick items, choose how the customer pays and finish.</p>
 <div class="chips"><button type="button" class="chip" data-group="item" data-name="Charger" data-price="1200" aria-pressed="false">Charger</button><button type="button" class="chip" data-group="item" data-name="Headphones" data-price="800" aria-pressed="false">Headphones</button><button type="button" class="chip" data-group="item" data-name="Phone case" data-price="500" aria-pressed="false">Phone case</button></div>
 <div class="chips"><button type="button" class="chip pay" aria-pressed="true">Cash</button><button type="button" class="chip pay" aria-pressed="false">Raast</button><button type="button" class="chip pay" aria-pressed="false">JazzCash</button><button type="button" class="chip pay" aria-pressed="false">EasyPaisa</button><button type="button" class="chip pay" aria-pressed="false">Bank transfer</button><button type="button" class="chip pay" aria-pressed="false">Udhar</button></div>
 <button type="button" class="btn" id="finish">Complete sale</button> <button type="button" class="chip" data-open="register">Open the register</button></div>
-<div class="slip" aria-live="polite"><b>Current sale</b><ul id="cart"></ul><p class="total"><span>Total</span><span id="total"></span></p><p id="stamp"></p></div>
+<div class="printer"><div class="slot"></div><div class="slip" id="sslip" aria-live="polite"><b id="sname">Current sale</b><ul id="cart"></ul><p class="total"><span>Total</span><span id="total"></span></p><p id="stamp"></p><div class="bars" id="sbars" aria-hidden="true" hidden></div></div></div>
 </div></dialog>
 <dialog id="d-register" aria-label="Register and Shift Stats"><button type="button" class="x" aria-label="Close">✕</button><div class="demo" id="register">
 <div><h2>Sale register and Shift Stats</h2><p>Open the register with your starting cash, work the shift, then count the drawer to close. The sale and return demos on this page feed it.</p>
