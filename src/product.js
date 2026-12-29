@@ -56,23 +56,67 @@ $('#close').onclick = () => {
 };
 $('#approve').onclick = () => closeRegister('Shortage approved by owner');
 
+// Thermal printer: restart the feed animation
+function play(el, name) {
+  el.classList.remove('print', 'handback', 'scan');
+  void el.offsetWidth;
+  el.classList.add(name);
+}
+
+// Repair: print claim receipt > bench > ready > customer returns it > scan > deliver
+const stages = [
+  ['Create ticket and print', 'Pick the faults, then print the claim receipt.', 0],
+  ['Send to bench', 'The customer keeps the receipt. It is needed to collect the phone.', 1],
+  ['Mark ready', 'The technician is working on it.', 2],
+  ['Customer hands back receipt', 'The phone is ready. The customer comes to collect it.', 3],
+  ['Take balance and hand over', 'Receipt scanned. The ticket is found.', 3],
+  ['New ticket', 'Phone delivered and final receipt printed.', 4]
+];
 let step = 0;
+function stage() {
+  const [label, hint, lit] = stages[step];
+  $('#next').textContent = label;
+  $('#hint').textContent = hint;
+  all('#steps li').forEach((li, i) => li.classList.toggle('on', i < lit));
+  all('[data-group="fault"], #advance').forEach(b => b.disabled = step > 0);
+  $('#tname').textContent = step === 0 ? 'Ticket preview' : step === 5 ? 'Final receipt #1042' : 'Claim receipt #1042';
+  $('#blabel').textContent = step === 5 ? 'Balance paid' : 'Balance';
+}
 $('#next').onclick = () => {
-  step = (step + 1) % 3;
-  all('#steps li').forEach((li, i) => li.classList.toggle('on', i <= step));
-  $('#next').textContent = step === 2 ? 'Start again' : 'Move job forward';
+  if (step === 0 && !picked('fault').length) { $('#hint').textContent = 'Pick at least one fault first.'; return; }
+  step = (step + 1) % 6;
+  if (step === 0) { all('[data-group="fault"], #advance').forEach(b => b.setAttribute('aria-pressed', 'false')); draw(); }
+  stage();
+  const slip = $('#tslip');
+  if (step === 1 || step === 5) play(slip, 'print');
+  else if (step === 4) play(slip, 'scan');
+  else slip.classList.remove('print', 'handback', 'scan');
 };
+stage();
+
+function resetSale() {
+  $('#stamp').textContent = '';
+  $('#sname').textContent = 'Current sale';
+  $('#sbars').hidden = true;
+  $('#sslip').classList.remove('print');
+}
+all('[data-group="item"], .pay').forEach(b => b.addEventListener('click', resetSale));
 $('#finish').onclick = () => {
   const items = picked('item'), method = $('.pay[aria-pressed="true"]').textContent;
-  if (!items.length) return;
-  if (!reg) { $('#stamp').textContent = 'Open the register first'; return; }
+  if (!items.length) { $('#stamp').textContent = 'Add an item first'; return; }
+  const opened = !reg;
+  if (opened) open(5000);
   const total = sum(items);
   if (method === 'Cash') reg.cash += total;
   else if (method === 'Udhar') reg.udhar += total;
   else reg.online += total;
-  $('#stamp').textContent = method === 'Udhar' ? 'Added to udhar' : 'Paid by ' + method;
+  $('#sname').textContent = 'RetraSell demo receipt';
+  $('#stamp').textContent = (method === 'Udhar' ? 'Added to udhar' : 'Paid by ' + method) + (opened ? ' (register opened with Rs. 5,000)' : '');
+  $('#sbars').hidden = false;
   show();
+  play($('#sslip'), 'print');
 };
+
 $('#signin').onclick = () => {
   $('#who').textContent = 'Signed in ✓';
 };
